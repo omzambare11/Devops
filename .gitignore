@@ -1,0 +1,15 @@
+# Terraform plugin downloads (large, re-created by "terraform init")
+**/.terraform/*
+
+# Terraform state: Terraform's record of what it created (can contain secrets)
+*.tfstate
+*.tfstate.*
+
+# Personal settings files
+*.tfvars
+*.tfvars.json
+
+# Crash logs and saved plans
+crash.log
+crash.*.log
+*.tfplan
