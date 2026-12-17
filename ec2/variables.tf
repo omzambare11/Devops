@@ -15,7 +15,7 @@ variable "region" {
 }
 
 variable "instance_type" {
-  description = "EC2 instance type for the web server."
+  description = "EC2 instance type."
   type        = string
   default     = "t3.micro"
 }
@@ -24,10 +24,4 @@ variable "ssh_allowed_cidrs" {
   description = "CIDR blocks allowed to SSH in. Leave empty and use SSM Session Manager."
   type        = list(string)
   default     = []
-}
-
-variable "bucket_force_destroy" {
-  description = "Let terraform destroy delete the bucket even when it has objects."
-  type        = bool
-  default     = false
 }

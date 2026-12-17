@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        dir: [bootstrap, environments/dev, environments/prod]
+        dir: [ec2, s3]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3

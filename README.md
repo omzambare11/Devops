@@ -1,38 +1,47 @@
 # Devops
 
-Terraform for AWS (EC2 + S3), split into reusable modules and one root per environment.
+Terraform for AWS. Each service has its own folder, and shared code lives in `modules/`.
 
 ## Layout
 
 ```
-modules/            Reusable building blocks (no provider or backend inside)
-  ec2/              Instance + security group + IAM role (SSM), IMDSv2, encrypted root volume
-  s3/               Bucket with public-access block, encryption, versioning, lifecycle, TLS-only policy
-environments/       One root per environment, each with its own remote state
-  dev/
-  prod/
-bootstrap/          One-time: creates the S3 bucket that stores remote state
+modules/        Reusable code - never run terraform here
+  ec2/          Server + security group + IAM role (SSM), IMDSv2, encrypted disk
+  s3/           Bucket with public-access block, encryption, versioning, TLS-only policy
+ec2/            Run here to create only the server
+s3/             Run here to create only the bucket
 ```
 
-## First-time setup
+Each of `ec2/` and `s3/` has its own state, so changing or destroying one never touches the other.
+
+## Create the server
 
 ```powershell
-# 1. Create the state bucket (once per AWS account)
-cd bootstrap
-terraform init
-terraform apply
-terraform output state_bucket_name
-
-# 2. Deploy an environment
-cd ../environments/dev
-terraform init -backend-config="bucket=<state_bucket_name>"
+cd ec2
+terraform init      # first time only
 terraform plan
 terraform apply
 ```
 
-## Day-to-day
+Connect without SSH (needs the Session Manager plugin):
 
-- Change sizes and names in `environments/<env>/terraform.tfvars`.
-- Change how a resource is built in `modules/<name>/`; every environment picks it up.
-- Add a new environment by copying `environments/dev`, changing the `key` in `backend.tf`, and editing `terraform.tfvars`.
-- Connect to the server without SSH: `aws ssm start-session --target <web_instance_id>`.
+```powershell
+aws ssm start-session --target (terraform output -raw instance_id)
+```
+
+## Create the bucket
+
+```powershell
+cd s3
+terraform init
+terraform plan
+terraform apply
+```
+
+## Change or remove
+
+- Change sizes and names in `<folder>/terraform.tfvars`, then `plan` and `apply`.
+- Change how a resource is built in `modules/<name>/`; every folder using it picks it up.
+- Remove everything in a folder with `terraform destroy`.
+
+State is kept locally in `terraform.tfstate` inside each folder (git-ignored). Don't delete it while resources exist.

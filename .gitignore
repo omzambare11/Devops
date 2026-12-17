@@ -16,4 +16,5 @@ crash.*.log
 
 # Environment settings hold no secrets, so they are committed.
 # Put secrets in a separate secrets.auto.tfvars (still ignored) or use env vars.
-!environments/*/terraform.tfvars
+!ec2/terraform.tfvars
+!s3/terraform.tfvars
