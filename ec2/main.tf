@@ -1,8 +1,28 @@
-locals {
-  name_prefix = "${var.project}-${var.environment}"
+terraform {
+  required_version = ">= 1.10"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
 }
 
-# Uses the default VPC for now. Swap this for a modules/network VPC when you need private subnets.
+provider "aws" {
+  region = var.region
+
+  # Added to every resource created here.
+  default_tags {
+    tags = {
+      Project     = var.project
+      Environment = var.environment
+      ManagedBy   = "terraform"
+    }
+  }
+}
+
+# Default VPC and its default subnets.
 data "aws_vpc" "default" {
   default = true
 }
@@ -19,10 +39,11 @@ data "aws_subnets" "default" {
   }
 }
 
+# The server, built from the reusable module in ../modules/ec2
 module "web" {
-  source = "../../modules/ec2"
+  source = "../modules/ec2"
 
-  name          = "${local.name_prefix}-web"
+  name          = "${var.project}-${var.environment}-web"
   instance_type = var.instance_type
   vpc_id        = data.aws_vpc.default.id
   subnet_id     = sort(data.aws_subnets.default.ids)[0]
@@ -34,17 +55,4 @@ module "web" {
     protocol    = "tcp"
     cidr_blocks = var.ssh_allowed_cidrs
   }]
-}
-
-module "assets" {
-  source = "../../modules/s3"
-
-  bucket_prefix = "${local.name_prefix}-assets-"
-  force_destroy = var.bucket_force_destroy
-}
-
-resource "aws_s3_object" "hello" {
-  bucket  = module.assets.bucket_id
-  key     = "hello.txt"
-  content = "Hello from Terraform!"
 }
