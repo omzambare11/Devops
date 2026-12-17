@@ -23,7 +23,7 @@ resource "aws_instance" "my_computer" {
   instance_type = "t3.micro"
 
   tags = {
-    Name = "om-first-server"
+    Name = "om-server"
   }
 }
 
