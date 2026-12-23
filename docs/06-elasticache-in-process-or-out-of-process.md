@@ -84,18 +84,3 @@ The in-process copy should have a short expiry, because it does not know when an
 ## Answer to write in the assignment
 
 > ElastiCache is an **out-of-process** cache. It runs on separate managed nodes and the application connects to it over the network through an endpoint. The cache is shared by all application servers and survives application restarts. An in-process cache, such as `IMemoryCache`, is faster because it lives in the application's memory, but it is private to one process and is lost when that process stops.
-
-## Check yourself
-
-1. Which is faster, and why?
-2. An app with an in-process cache runs on four servers. How many copies of the cache exist?
-3. Why do sessions behind a load balancer need a shared cache?
-
-<details>
-<summary>Answers</summary>
-
-1. In-process, because there is no network trip or data conversion.
-2. Four, and they can hold different values.
-3. The next request may reach a different server, which must be able to find the same session.
-
-</details>

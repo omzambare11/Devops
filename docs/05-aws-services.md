@@ -283,28 +283,3 @@ WAF checks web requests and blocks harmful ones. A security group sees only IP a
 | Users far away see slow pages | CloudFront |
 | Need HTTPS | ACM |
 | Block SQL injection | WAF |
-
-## Check yourself
-
-1. An ASG has minimum 2, desired 3, maximum 5. One server crashes. What happens?
-2. Why can you not see EC2 memory in CloudWatch by default?
-3. A worker crashes halfway through an SQS message. Is the message lost?
-4. One order must trigger email, billing and stock updates. What design do you use?
-5. Your database is slow because of too many reads. Multi-AZ or read replica?
-6. What is a cache miss?
-7. Your certificate is in Mumbai but CloudFront does not list it. Why?
-8. Why start a WAF rule in Count mode?
-
-<details>
-<summary>Answers</summary>
-
-1. The ASG launches a new one to return to 3.
-2. AWS cannot see inside the operating system. The CloudWatch agent must send it.
-3. No. It was never deleted, so it reappears after the visibility timeout.
-4. Fan-out: SNS topic with a separate SQS queue for each system.
-5. Read replica, and consider ElastiCache. A standard Multi-AZ standby cannot serve reads.
-6. The data is not in the cache, so the app must read the database.
-7. CloudFront uses certificates from us-east-1 only.
-8. To confirm it does not block real users.
-
-</details>

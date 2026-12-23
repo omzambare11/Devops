@@ -1,6 +1,6 @@
 # DevOps study notes
 
-Notes on AWS, Terraform, containers and CI/CD, written in December 2026. Each one ends with a short quiz; click **Answers** to check yourself.
+Notes on AWS, Terraform, containers and CI/CD, written in December 2026.
 
 | # | Note | Assignment row |
 |---|---|---|

@@ -157,22 +157,3 @@ A **rolling update** starts new tasks, waits until they are healthy, then stops 
 | Task keeps stopping | App crashed: read the CloudWatch logs and the stopped reason |
 | `exec format error` | Image built for a different processor (ARM or x86) |
 | Unhealthy in target group | Wrong port or health check path, or security group blocks the ALB |
-
-## Check yourself
-
-1. What is the difference between ECR and ECS?
-2. What is the difference between a task definition and a task?
-3. A service wants 3 tasks and one crashes. What happens?
-4. Your container cannot read from S3. Which role do you check?
-5. Which option needs no server management?
-
-<details>
-<summary>Answers</summary>
-
-1. ECR stores images. ECS runs containers from them.
-2. The definition is the recipe; the task is a running copy.
-3. The service starts a new one to return to 3.
-4. The task role.
-5. Fargate.
-
-</details>

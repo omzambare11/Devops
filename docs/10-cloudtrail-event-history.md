@@ -150,22 +150,3 @@ Event history cannot be edited or deleted, so it is reliable evidence.
 | Error code, if any | |
 
 > Before sharing a screenshot, hide your account ID, IP address and access key ID.
-
-## Check yourself
-
-1. An event time is `2026-12-16T18:45:00Z`. What is the time in India?
-2. You uploaded a file to S3 but cannot find it in Event history. Why?
-3. How can you tell that Terraform created a resource?
-4. You created an IAM user but see nothing in Mumbai. Where do you look?
-5. What is the difference between CloudTrail and CloudWatch?
-
-<details>
-<summary>Answers</summary>
-
-1. 17 December 2026, 12:15 am.
-2. Object uploads are data events, which Event history does not show.
-3. The `userAgent` contains Terraform.
-4. Event history in us-east-1.
-5. CloudTrail records who did what. CloudWatch shows performance and logs.
-
-</details>
