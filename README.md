@@ -17,7 +17,6 @@ ecr/            Run here to create only the Docker image repository
 Each of `ec2/`, `s3/` and `ecr/` has its own state, so changing or destroying one never touches the others.
 
 ## Create the server
-
 ```powershell
 cd ec2
 terraform init      # first time only
