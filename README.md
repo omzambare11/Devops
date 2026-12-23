@@ -12,13 +12,11 @@ modules/        Reusable code - never run terraform here
 ec2/            Run here to create only the server
 s3/             Run here to create only the bucket
 ecr/            Run here to create only the Docker image repository
-docs/           Study notes on AWS, Terraform, containers and CI/CD
 ```
 
 Each of `ec2/`, `s3/` and `ecr/` has its own state, so changing or destroying one never touches the others.
 
 ## Create the server
-
 ```powershell
 cd ec2
 terraform init      # first time only
@@ -67,7 +65,3 @@ docker push "${url}:v1"
 - Remove everything in a folder with `terraform destroy`.
 
 State is kept locally in `terraform.tfstate` inside each folder (git-ignored). Don't delete it while resources exist.
-
-## Docs
-
-Study notes on AWS, Terraform, containers and CI/CD are in [docs/](docs/README.md).
