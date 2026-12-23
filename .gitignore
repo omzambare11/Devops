@@ -1,0 +1,21 @@
+# Terraform plugin downloads (large, re-created by "terraform init")
+**/.terraform/*
+
+# Terraform state: Terraform's record of what it created (can contain secrets)
+*.tfstate
+*.tfstate.*
+
+# Personal settings files
+*.tfvars
+*.tfvars.json
+
+# Crash logs and saved plans
+crash.log
+crash.*.log
+*.tfplan
+
+# Environment settings hold no secrets, so they are committed.
+# Put secrets in a separate secrets.auto.tfvars (still ignored) or use env vars.
+!ec2/terraform.tfvars
+!s3/terraform.tfvars
+!ecr/terraform.tfvars
